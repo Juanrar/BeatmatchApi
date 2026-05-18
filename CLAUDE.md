@@ -23,9 +23,9 @@ FastAPI app that wraps a Python audio/video processing prototype as a REST API.
 
 ### Key design decision: sys.path injection
 
-`app/main.py` inserts `modules/` into `sys.path` at startup **before** importing any router. This is intentional — the five prototype modules in `modules/` use bare imports (`from ffmpeg_utils import run_ffmpeg`) that only resolve if `modules/` is on the path. Do not remove this or reorder imports in `main.py`.
+`app/main.py` inserts `app/services/` into `sys.path` at startup **before** importing any router. This is intentional — the five prototype modules in `app/services/` use bare imports (`from ffmpeg_utils import run_ffmpeg`) that only resolve if `app/services/` is on the path. Do not remove this or reorder imports in `main.py`.
 
-### modules/ — prototype code
+### app/services/ — prototype code
 
 These files are **copied verbatim** from the prototype and must not be modified:
 
@@ -37,7 +37,7 @@ These files are **copied verbatim** from the prototype and must not be modified:
 | `video_composer.py` | `compose_video(video, audio, offset, out) -> None` | `/compose` |
 | `audio_extractor.py` | `extract_audio(video_path, outdir, dur) -> str` | (not yet wired to a router) |
 
-`modules/ffmpeg_utils.py` is **not** from the prototype — it's a cross-platform replacement that reads `FFMPEG_BIN` from the environment (falls back to `shutil.which("ffmpeg")`). The prototype version was Windows-only.
+`app/services/ffmpeg_utils.py` is **not** from the prototype — it's a cross-platform replacement that reads `FFMPEG_BIN` from the environment (falls back to `shutil.which("ffmpeg")`). The prototype version was Windows-only.
 
 ### Error → HTTP mapping
 

@@ -1,8 +1,8 @@
 import sys
 from pathlib import Path
 
-# Expose modules/ so copied prototype files can resolve their own imports (e.g. ffmpeg_utils)
-sys.path.insert(0, str(Path(__file__).parent.parent / "modules"))
+# Expose services/ so prototype files can resolve their own bare imports (e.g. ffmpeg_utils)
+sys.path.insert(0, str(Path(__file__).parent / "services"))
 
 from fastapi import FastAPI
 
