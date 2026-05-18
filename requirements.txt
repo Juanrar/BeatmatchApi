@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+requests
+python-dotenv
+pydantic-settings
+yt-dlp
+scipy
+numpy
